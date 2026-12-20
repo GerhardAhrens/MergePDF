@@ -164,7 +164,7 @@ namespace MergePDF.View
                     si.HardwareConfiguration = deviceInfo.Properties["Hardware Configuration"].get_Value().ToString();
                     si.DeviceInfo = deviceInfo;
 
-                    if (si.UniqueDeviceID.StartsWith("{",StringComparison.OrdinalIgnoreCase) == true && si.UniqueDeviceID.Contains("}",StringComparison.OrdinalIgnoreCase) == true)
+                    if (si.UniqueDeviceID.StartsWith("{",StringComparison.OrdinalIgnoreCase) == false && si.UniqueDeviceID.Contains("}",StringComparison.OrdinalIgnoreCase) == false)
                     {
                         continue;
                     }
