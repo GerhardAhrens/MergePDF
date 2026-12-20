@@ -109,7 +109,18 @@ namespace MergePDF.View
 
             if (App.EventAgg.IsSubscription<StatusEvent>() == true)
             {
-                await App.EventAgg.PublishAsync(new StatusEvent("Bereit"));
+                if (ImageFilesSource.Count == 0)
+                {
+                    await App.EventAgg.PublishAsync(new StatusEvent($"Bereit: Keine Dateien gefunden"));
+                }
+                else if (this.ImageFilesSource.Count == 1)
+                {
+                    await App.EventAgg.PublishAsync(new StatusEvent($"Bereit: Eine Datei gefunden"));
+                }
+                else if (this.ImageFilesSource.Count > 1)
+                {
+                    await App.EventAgg.PublishAsync(new StatusEvent($"Bereit: {this.ImageFilesSource.Count} Dateien gefunden"));
+                }
             }
         }
         #endregion Windows Events
@@ -122,7 +133,12 @@ namespace MergePDF.View
             bitmap.UriSource = new Uri(item.Fullname, UriKind.Absolute);
             bitmap.EndInit();
 
-            DefaultImage.Source = bitmap;
+            this.DefaultImage.Source = bitmap;
+
+            if (this.ImageFilesSource != null && this.ImageFilesSource.Count > 0)
+            {
+                this.ImageInfo = this.ImageFilesSource.Where(f => f.IsSelectedItem == true).ToList().Count.ToString();
+            }
         }
 
         private void ListBoxFiles_PreviewMouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
@@ -388,22 +404,6 @@ namespace MergePDF.View
                 }
 
                 this.ImageFilesSource = new ObservableCollection<PDFFileItem>(files.OrderBy(f => f.Order));
-
-                if (App.EventAgg.IsSubscription<StatusEvent>() == true)
-                {
-                    if (ImageFilesSource.Count == 0)
-                    {
-                        await App.EventAgg.PublishAsync(new StatusEvent($"Bereit: Keine Dateien gefunden"));
-                    }
-                    else if (ImageFilesSource.Count == 1)
-                    {
-                        await App.EventAgg.PublishAsync(new StatusEvent($"Bereit: Eine Datei gefunden"));
-                    }
-                    else if (ImageFilesSource.Count > 1)
-                    {
-                        await App.EventAgg.PublishAsync(new StatusEvent($"Bereit: {ImageFilesSource.Count} Dateien gefunden"));
-                    }
-                }
 
             }
         }

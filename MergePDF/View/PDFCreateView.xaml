@@ -99,7 +99,7 @@
                 </Button>
 
                 <TextBlock Margin="5,0,0,0" VerticalAlignment="Center">
-                    <Run Text="Anzahl Images" />
+                    <Run Text="Gewählte Images" />
                     <Run Text=":" />
                     <Run Text="{Binding Path=ImageInfo, FallbackValue=0}" />
                 </TextBlock>
